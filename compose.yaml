@@ -1,0 +1,25 @@
+services:
+  testyard:
+    build: ./app/testyard
+    ports:
+      - "3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  e2e:
+    build:
+      context: .
+      dockerfile: Dockerfile.e2e
+    init: true
+    ipc: host
+    depends_on:
+      testyard:
+        condition: service_healthy
+    environment:
+      BASE_URL: http://testyard:3000
+    volumes:
+      - ./playwright-report:/work/playwright-report
+      - ./test-results:/work/test-results
