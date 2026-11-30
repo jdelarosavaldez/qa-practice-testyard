@@ -10,5 +10,4 @@ Feature: Shopping cart
     And the subtotal is "$89.99"
     And shipping is "FREE"
 
-  # Confirmed manually against the local Node 18 preflight.
-  # In automation, scope the repeated Add to cart button to the product card.
+  # Automated in tests/ui/shopping-cart.spec.ts with the repeated button scoped to its product card.

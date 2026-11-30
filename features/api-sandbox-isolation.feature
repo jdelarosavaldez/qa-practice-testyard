@@ -9,5 +9,4 @@ Feature: API sandbox isolation
     Then a search for that user in the first sandbox returns it
     And the same search in the second sandbox does not return it
 
-  # Confirmed manually: X-Sandbox A contained the created user and B did not.
-  # Use a unique sandbox id and a unique searchable name in each automated run.
+  # Automated in tests/api/sandbox-isolation.spec.ts with unique sandbox ids and a searchable user name.
