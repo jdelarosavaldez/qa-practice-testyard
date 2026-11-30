@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "runId": "46535420119",
+  "runNumber": 7,
+  "status": "success",
+  "completedAt": "2026-11-30T23:19:40.306Z",
+  "commit": "1a7b583",
+  "actionsUrl": "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/46535420119",
+  "passed": 8,
+  "failed": 0,
+  "skipped": 0,
+  "flaky": 0,
+  "total": 8,
+  "durationMs": 8554,
+  "cases": [
+    {
+      "caseId": "TC-API-001",
+      "title": "Keep a created user visible only in its sandbox",
+      "status": "passed",
+      "durationMs": 43
+    },
+    {
+      "caseId": "TC-API-002",
+      "title": "Accept a user name at the 100-character limit",
+      "status": "passed",
+      "durationMs": 27
+    },
+    {
+      "caseId": "TC-API-003",
+      "title": "Reject a user name one character above the limit",
+      "status": "passed",
+      "durationMs": 9
+    },
+    {
+      "caseId": "TC-API-004",
+      "title": "Reject a user request with required fields missing",
+      "status": "passed",
+      "durationMs": 9
+    },
+    {
+      "caseId": "TC-UI-002",
+      "title": "Charge shipping below the free-shipping threshold",
+      "status": "passed",
+      "durationMs": 1437
+    },
+    {
+      "caseId": "TC-UI-003",
+      "title": "Apply free shipping at the threshold",
+      "status": "passed",
+      "durationMs": 1461
+    },
+    {
+      "caseId": "TC-UI-004",
+      "title": "Keep free shipping above the threshold",
+      "status": "passed",
+      "durationMs": 980
+    },
+    {
+      "caseId": "TC-UI-001",
+      "title": "Add an in-stock product to an empty cart and apply free shipping",
+      "status": "passed",
+      "durationMs": 378
+    }
+  ],
+  "casesTruncated": false
+}
