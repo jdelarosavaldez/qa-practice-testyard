@@ -10,10 +10,24 @@ on:
 jobs:
   e2e:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
       - name: Run typecheck and Playwright with Docker Compose
         run: docker compose up --build --abort-on-container-exit --exit-code-from e2e e2e
+      - name: Stop containers
+        if: always()
+        run: docker compose down -v
+      - name: Create a sanitized QA summary
+        if: always()
+        run: npm run qa:summary
+        env:
+          QA_ACTIONS_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          QA_COMMIT: ${{ github.sha }}
+          QA_RUN_ID: ${{ github.run_id }}
+          QA_RUN_NUMBER: ${{ github.run_number }}
+          QA_WORKFLOW_RESULT: ${{ job.status }}
       - name: Upload Playwright reports
         if: always()
         uses: actions/upload-artifact@v4
@@ -23,6 +37,63 @@ jobs:
             playwright-report/
             test-results/
           if-no-files-found: warn
-      - name: Stop containers
+      - name: Upload sanitized QA summary
         if: always()
-        run: docker compose down -v
+        uses: actions/upload-artifact@v4
+        with:
+          name: testyard-qa-summary
+          path: qa-summary/latest.json
+          if-no-files-found: warn
+
+  publish-summary:
+    needs: e2e
+    if: >-
+      always() && github.ref == 'refs/heads/develop' &&
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
+    runs-on: ubuntu-latest
+    concurrency:
+      group: testyard-qa-evidence
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - name: Check out the tested revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Download sanitized QA summary
+        uses: actions/download-artifact@v4
+        with:
+          name: testyard-qa-summary
+          path: qa-summary
+      - name: Publish summary to the public evidence branch
+        env:
+          NEW_RUN_NUMBER: ${{ github.run_number }}
+        run: |
+          cp qa-summary/latest.json "$RUNNER_TEMP/latest-testyard.json"
+          if git fetch --no-tags origin qa-evidence; then
+            git checkout -B qa-evidence origin/qa-evidence
+          else
+            git checkout --orphan qa-evidence
+            git rm -rf . >/dev/null 2>&1 || true
+            git clean -fd
+          fi
+          if [ -f data/latest-testyard.json ]; then
+            current_run_number=$(node -p "JSON.parse(require('fs').readFileSync('data/latest-testyard.json', 'utf8')).runNumber || 0")
+            if [ "$current_run_number" -gt "$NEW_RUN_NUMBER" ]; then
+              echo "A newer TestYard run is already published; skipping stale run #$NEW_RUN_NUMBER."
+              exit 0
+            fi
+          fi
+          mkdir -p data
+          cp "$RUNNER_TEMP/latest-testyard.json" data/latest-testyard.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/latest-testyard.json
+          if git diff --cached --quiet; then
+            echo "The published evidence is already current."
+            exit 0
+          fi
+          git commit -m "chore: publish sanitized TestYard QA summary"
+          git push origin qa-evidence
