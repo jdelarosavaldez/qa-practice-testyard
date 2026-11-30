@@ -1,8 +1,10 @@
 # Scenario documentation
 
-These `.feature` files make the planned cases quick to read and review. They are documentation only; there are no Cucumber step definitions and Gherkin does not run the tests.
+These `.feature` files document the cases; they are not executed by Cucumber or another BDD runner. Playwright + TypeScript executes the automated checks separately.
 
-- Keep each scenario focused on an observable behavior.
-- Mark unverified scenarios `@draft` until the local TestYard preflight confirms the flow and data.
-- Implement verified cases separately in Playwright + TypeScript using POM.
-- Keep this documentation aligned with the executable tests during review.
+See [Test case standard](../docs/test-case-standard.md) for the required ID, title, tags, preconditions, test data, expected results, and traceability format.
+
+- Keep one observable behavior per scenario.
+- Use `@draft` while a case is unverified; replace it with `@automated` when its Playwright test exists. CI reports the result of each run.
+- Keep the scenario title and ID aligned with the Playwright test title.
+- Document the matching Playwright path in a short comment under each scenario.
