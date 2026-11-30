@@ -4,4 +4,4 @@ COPY package.json package-lock.json ./
 RUN npm ci
 COPY playwright.config.ts tsconfig.json ./
 COPY tests ./tests
-CMD ["npm", "test"]
+CMD ["npm", "run", "check"]

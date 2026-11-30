@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run Playwright suite with Docker Compose
+      - name: Run typecheck and Playwright with Docker Compose
         run: docker compose up --build --abort-on-container-exit --exit-code-from e2e e2e
       - name: Upload Playwright reports
         if: always()
