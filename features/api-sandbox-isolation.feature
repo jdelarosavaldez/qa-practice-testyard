@@ -1,13 +1,13 @@
-@draft
 Feature: API sandbox isolation
   As a practice user
-  I want test data isolated by sandbox
-  So that one run does not affect another
+  I want API data isolated by sandbox
+  So that one test run does not affect another
 
-  Scenario: Data created in one sandbox is not visible in another
-    Given two distinct API sandbox identifiers
-    When I create practice data in the first sandbox
-    Then the data is available in that sandbox
-    And the data is not available in the second sandbox
+  Scenario: A user created in one sandbox is hidden from another
+    Given I have two unique sandbox identifiers
+    When I create a user in the first sandbox with POST /api/users
+    Then a search for that user in the first sandbox returns it
+    And the same search in the second sandbox does not return it
 
-  # Confirm the resource and cleanup behavior against the API contract before automating.
+  # Confirmed manually: X-Sandbox A contained the created user and B did not.
+  # Use a unique sandbox id and a unique searchable name in each automated run.

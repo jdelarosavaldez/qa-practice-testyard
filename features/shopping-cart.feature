@@ -1,12 +1,14 @@
-@draft
 Feature: Shopping cart
   As a practice user
-  I want to add a product to the cart
-  So that I can review the order before checkout
+  I want to add an in-stock product to the cart
+  So that I can review its quantity and order total
 
-  Scenario: Add an available product to the cart
-    Given the local TestYard shop is open
-    When I add an available product to the cart
-    Then the cart shows that product and its quantity
+  Scenario: Add the Mechanical Keyboard to an empty cart
+    Given I open the shop in a fresh browser session
+    When I add the "Mechanical Keyboard" to the cart
+    Then the cart shows the "Mechanical Keyboard" with quantity 1
+    And the subtotal is "$89.99"
+    And shipping is "FREE"
 
-  # Confirm the exact flow, labels, and expected quantity against the local app before automating.
+  # Confirmed manually against the local Node 18 preflight.
+  # In automation, scope the repeated Add to cart button to the product card.
