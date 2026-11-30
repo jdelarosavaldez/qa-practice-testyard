@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { ShopPage } from '../pages/shop.page.js';
 
-test('adds a mechanical keyboard and calculates free shipping', async ({ page }) => {
+test('TC-UI-001 | Add an in-stock product to an empty cart and apply free shipping', async ({ page }) => {
+  // Preconditions: a fresh browser session with no saved cart.
   await page.addInitScript(() => localStorage.clear());
   const shop = new ShopPage(page);
 

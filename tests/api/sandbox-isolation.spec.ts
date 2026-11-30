@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-test('keeps a created user inside its API sandbox', async ({ request }) => {
+test('TC-API-001 | Keep a created user visible only in its sandbox', async ({ request }) => {
   const unique = `pw-${Date.now()}-${Math.random().toString(16).slice(2)}`;
   const sandboxA = `sandbox-a-${unique}`;
   const sandboxB = `sandbox-b-${unique}`;

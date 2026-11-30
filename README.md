@@ -26,7 +26,7 @@ Luego visita <http://localhost:3000>. Para detenerlo, usa `docker compose down`.
 ## Estructura
 
 - `app/testyard/`: aplicación TestYard upstream con licencia MIT y referencia de commit.
-- `features/`: escenarios Gherkin como documentación.
+- `features/`: escenarios Gherkin como documentación; estándar de caso en [`docs/test-case-standard.md`](docs/test-case-standard.md) y catálogo en [`docs/test-case-catalog.md`](docs/test-case-catalog.md).
 - `tests/pages/`: Page Objects.
 - `tests/ui/` y `tests/api/`: pruebas ejecutables Playwright.
 - `compose.yaml`: app y runner de pruebas, sin Selenium Grid.
