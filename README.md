@@ -15,7 +15,7 @@ docker compose up --build --abort-on-container-exit --exit-code-from e2e e2e
 
 Compose inicia TestYard, espera a que responda `/api/health` y ejecuta la suite Playwright en Chromium. El reporte HTML y JUnit, junto con el JSON de Playwright, quedan en `playwright-report/` y `test-results/` como artefacto de Actions.
 
-En los pushes completados a `develop`, CI genera un resumen allowlisted con IDs, títulos, estado, duración y conteos; lo publica en la rama `qa-evidence` para que el portfolio actualice su terminal de resultados. El resumen no incluye trazas, capturas, logs ni datos de las solicitudes. Los resultados detallados originales se revisan desde el artefacto de Actions.
+En los pushes completados y las ejecuciones manuales de `develop` o `main`, CI genera un resumen allowlisted con IDs, títulos, estado, duración y conteos; lo publica en la rama `qa-evidence` para que el portfolio actualice su terminal de resultados. El resumen no incluye trazas, capturas, logs ni datos de las solicitudes. Los resultados detallados originales se revisan desde el artefacto de Actions.
 
 Para abrir TestYard manualmente, inicia solo la app:
 
