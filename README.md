@@ -1,36 +1,36 @@
 # QA Practice · TestYard
 
-Proyecto de práctica con **Playwright + TypeScript + Page Object Model**. Incluye una copia local de TestYard para ejecutar y revisar las pruebas desde este repo. Los archivos Gherkin en `features/` describen los casos; no se usa Cucumber ni un runner BDD.
+A practice project using **Playwright + TypeScript + the Page Object Model**. It includes a local copy of TestYard so the tests can be run and reviewed from this repository. The Gherkin files in `features/` document the scenarios; the project does not use Cucumber or a BDD runner.
 
-## Requisitos
+## Requirements
 
-- Docker con Docker Compose
+- Docker with Docker Compose
 - Git
 
-## Ejecutar las pruebas
+## Run the tests
 
 ```bash
 docker compose up --build --abort-on-container-exit --exit-code-from e2e e2e
 ```
 
-Compose inicia TestYard, espera a que responda `/api/health` y ejecuta la suite Playwright en Chromium. El reporte HTML y JUnit, junto con el JSON de Playwright, quedan en `playwright-report/` y `test-results/` como artefacto de Actions.
+Compose starts TestYard, waits for `/api/health` to respond, and runs the Playwright suite in Chromium. The HTML and JUnit reports, along with Playwright's JSON report, are saved in `playwright-report/` and `test-results/` as an Actions artifact.
 
-En los pushes completados a `develop`, CI genera un resumen allowlisted con IDs, títulos, estado, duración y conteos; lo publica en la rama `qa-evidence` para que el portfolio actualice su terminal de resultados. El resumen no incluye trazas, capturas, logs ni datos de las solicitudes. Los resultados detallados originales se revisan desde el artefacto de Actions.
+For completed push and manual workflow runs on `develop` or `main`, CI creates an allowlisted summary containing case IDs, titles, outcomes, durations, and counts, then publishes it to the `qa-evidence` branch so the portfolio can update its results dashboard. The summary excludes traces, screenshots, logs, and request data. Review the original detailed results in the Actions artifact.
 
-Para abrir TestYard manualmente, inicia solo la app:
+To start TestYard manually, run only the app:
 
 ```bash
 docker compose up --build testyard
 ```
 
-Luego visita <http://localhost:3000>. Para detenerlo, usa `docker compose down`.
+Then visit <http://localhost:3000>. Stop it with `docker compose down`.
 
-## Estructura
+## Structure
 
-- `app/testyard/`: aplicación TestYard upstream con licencia MIT y referencia de commit.
-- `features/`: escenarios Gherkin como documentación; estándar QA en [`docs/test-case-standard.md`](docs/test-case-standard.md), catálogo en [`docs/test-case-catalog.md`](docs/test-case-catalog.md) y alcance en [`docs/test-plan.md`](docs/test-plan.md).
+- `app/testyard/`: upstream TestYard application, licensed under MIT, with its source commit documented.
+- `features/`: Gherkin scenarios used as documentation; see the [test case standard](docs/test-case-standard.md), [test case catalog](docs/test-case-catalog.md), and [test plan](docs/test-plan.md).
 - `tests/pages/`: Page Objects.
-- `tests/ui/` y `tests/api/`: pruebas ejecutables Playwright.
-- `compose.yaml`: app y runner de pruebas, sin Selenium Grid.
+- `tests/ui/` and `tests/api/`: executable Playwright tests.
+- `compose.yaml`: app and test runner, without Selenium Grid.
 
-Las pruebas se validan en local o CI con Compose. La interfaz de TestYard no se modifica para las pruebas.
+Tests run locally or in CI with Compose. The TestYard interface is not modified for testing.

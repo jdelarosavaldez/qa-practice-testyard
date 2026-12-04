@@ -48,7 +48,8 @@ jobs:
   publish-summary:
     needs: e2e
     if: >-
-      always() && github.ref == 'refs/heads/develop' &&
+      always() &&
+      (github.ref == 'refs/heads/develop' || github.ref == 'refs/heads/main') &&
       (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
     runs-on: ubuntu-latest
     concurrency:
