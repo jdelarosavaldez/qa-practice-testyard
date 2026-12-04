@@ -1,65 +1,65 @@
 {
   "schemaVersion": 1,
-  "runId": "46535420119",
-  "runNumber": 7,
+  "runId": "47412143932",
+  "runNumber": 12,
   "status": "success",
-  "completedAt": "2026-11-30T23:19:40.306Z",
-  "commit": "1a7b583",
-  "actionsUrl": "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/46535420119",
+  "completedAt": "2026-12-04T19:49:46.305Z",
+  "commit": "37e095b",
+  "actionsUrl": "https://github.com/jdelarosavaldez/qa-practice-testyard/actions/runs/47412143932",
   "passed": 8,
   "failed": 0,
   "skipped": 0,
   "flaky": 0,
   "total": 8,
-  "durationMs": 8554,
+  "durationMs": 9468,
   "cases": [
     {
       "caseId": "TC-API-001",
       "title": "Keep a created user visible only in its sandbox",
       "status": "passed",
-      "durationMs": 43
+      "durationMs": 62
     },
     {
       "caseId": "TC-API-002",
       "title": "Accept a user name at the 100-character limit",
       "status": "passed",
-      "durationMs": 27
+      "durationMs": 47
     },
     {
       "caseId": "TC-API-003",
       "title": "Reject a user name one character above the limit",
       "status": "passed",
-      "durationMs": 9
+      "durationMs": 34
     },
     {
       "caseId": "TC-API-004",
       "title": "Reject a user request with required fields missing",
       "status": "passed",
-      "durationMs": 9
+      "durationMs": 26
     },
     {
       "caseId": "TC-UI-002",
       "title": "Charge shipping below the free-shipping threshold",
       "status": "passed",
-      "durationMs": 1437
+      "durationMs": 1732
     },
     {
       "caseId": "TC-UI-003",
       "title": "Apply free shipping at the threshold",
       "status": "passed",
-      "durationMs": 1461
+      "durationMs": 1757
     },
     {
       "caseId": "TC-UI-004",
       "title": "Keep free shipping above the threshold",
       "status": "passed",
-      "durationMs": 980
+      "durationMs": 1135
     },
     {
       "caseId": "TC-UI-001",
       "title": "Add an in-stock product to an empty cart and apply free shipping",
       "status": "passed",
-      "durationMs": 378
+      "durationMs": 580
     }
   ],
   "casesTruncated": false
